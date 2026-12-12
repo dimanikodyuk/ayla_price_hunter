@@ -1,0 +1,1100 @@
+[
+  {
+    "source": "https://comfy.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://rozetka.com.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 1,
+    "available": 0,
+    "ambiguous": 1,
+    "aggregate": 0
+  },
+  {
+    "source": "https://www.foxtrot.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://www.moyo.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://allo.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 8,
+    "available": 1,
+    "ambiguous": 7,
+    "aggregate": 0
+  },
+  {
+    "source": "https://ek.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://epicentrk.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://hotline.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://itbox.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://elmir.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://brain.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://stylus.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://telemart.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 4,
+    "available": 4,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://yabluka.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://citrus.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 2,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://jabko.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 7,
+    "available": 2,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://istore.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://apple-room.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://touch.com.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 4,
+    "available": 0,
+    "ambiguous": 4,
+    "aggregate": 0
+  },
+  {
+    "source": "https://kts.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://f.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://fotos.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://foto.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://photomag.com.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://ispace.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 2,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://mta.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 6,
+    "available": 2,
+    "ambiguous": 4,
+    "aggregate": 0
+  },
+  {
+    "source": "https://can.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://wookie.com.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://soundmag.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 3,
+    "available": 3,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://avic.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://portativ.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://lucky-link.kiev.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://muzikant.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://click.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://compx.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://artline.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://vencon.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 2,
+    "available": 0,
+    "ambiguous": 2,
+    "aggregate": 0
+  },
+  {
+    "source": "https://teploradost.com.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 1,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 1
+  },
+  {
+    "source": "https://220volt.com.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 1,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://electro-market.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://akbplus.com.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://electrica-shop.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 5,
+    "available": 5,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://voltmarket.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://instrumentarium.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://dnipro-m.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 6,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://storgom.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://masteram.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 4,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://eva.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://watsons.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://maudau.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 7,
+    "available": 3,
+    "ambiguous": 4,
+    "aggregate": 0
+  },
+  {
+    "source": "https://makeup.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://budynok-igrashok.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://book-ye.com.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://antoshka.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://yakaboo.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 2,
+    "available": 2,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://bi.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 4,
+    "available": 0,
+    "ambiguous": 4,
+    "aggregate": 0
+  },
+  {
+    "source": "https://book24.ua",
+    "status": "NO_DATA",
+    "checked": 6,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://sportmaster.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://veloplaneta.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 3,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 3
+  },
+  {
+    "source": "https://intertop.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://velosklad.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://md-fashion.com.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://bags.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://megasport.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://dok.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://answear.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 7,
+    "available": 0,
+    "ambiguous": 7,
+    "aggregate": 0
+  },
+  {
+    "source": "https://exist.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://infoshina.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 6,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://prokoleso.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 4,
+    "available": 4,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://notebook.com.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://kasta.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 4,
+    "ambiguous": 4,
+    "aggregate": 0
+  },
+  {
+    "source": "https://shafa.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://shina.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 1,
+    "available": 1,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://prom.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://bigl.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 7,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 7
+  },
+  {
+    "source": "https://novus.online",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://fozzyshop.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 7,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://varus.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 8,
+    "available": 1,
+    "ambiguous": 5,
+    "aggregate": 2
+  },
+  {
+    "source": "https://silpo.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 6,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://zakaz.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 7,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 7
+  },
+  {
+    "source": "https://pethouse.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 3,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 3
+  },
+  {
+    "source": "https://zoo.com.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://zootovary.com",
+    "status": "NO_DATA",
+    "checked": 1,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://prostor.ua",
+    "status": "BLOCKED",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://parfums.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://masterzoo.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 6,
+    "available": 3,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://brocard.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 2,
+    "aggregate": 0
+  },
+  {
+    "source": "https://agromat.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://keramika.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://notino.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 8,
+    "aggregate": 0
+  },
+  {
+    "source": "https://leoceramika.com",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://svit-matrasiv.com.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://taburetka.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 2,
+    "ambiguous": 0,
+    "aggregate": 6
+  },
+  {
+    "source": "https://matroluxe.ua",
+    "status": "REFERENCE_ONLY",
+    "checked": 8,
+    "priced": 8,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 8
+  },
+  {
+    "source": "https://mebelok.com",
+    "status": "NO_DATA",
+    "checked": 1,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://vivat.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 3,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://knigoland.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://ranok.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://panama.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://chicco.com.ua",
+    "status": "PARTIAL",
+    "checked": 8,
+    "priced": 6,
+    "available": 1,
+    "ambiguous": 3,
+    "aggregate": 0
+  },
+  {
+    "source": "https://gorgany.com",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://alp.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://toys.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 2,
+    "ambiguous": 5,
+    "aggregate": 0
+  },
+  {
+    "source": "https://shambala.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://atletmarket.com.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://extremstyle.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 7,
+    "available": 6,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://tehnoezh.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://estore.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://eplio.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://motostuff.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 3,
+    "ambiguous": 1,
+    "aggregate": 0
+  },
+  {
+    "source": "https://veliki.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://klimat.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://aquacity.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://santehrai.com.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://air-conditioner.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 8,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://santehsklad.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://ukrparts.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://autoklad.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://akumulyatory.ua",
+    "status": "ERROR",
+    "checked": 0,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://japan-cars.com.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://130.com.ua",
+    "status": "PASS",
+    "checked": 8,
+    "priced": 8,
+    "available": 5,
+    "ambiguous": 0,
+    "aggregate": 0
+  },
+  {
+    "source": "https://avtozvuk.ua",
+    "status": "NO_DATA",
+    "checked": 8,
+    "priced": 0,
+    "available": 0,
+    "ambiguous": 0,
+    "aggregate": 0
+  }
+]

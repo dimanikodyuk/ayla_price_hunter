@@ -1,0 +1,194 @@
+﻿source;status;discovered;checked;priced;available;unknown;unavailable;aggregate;ambiguous;errors;reasons;examples;seconds
+https://comfy.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;4.3
+https://rozetka.com.ua;PARTIAL;47;8;1;0;0;0;0;1;0;"Не знайдено Product/ціни у статичному HTML: 7; Дані отримано: 1";;24.7
+https://www.foxtrot.com.ua;PASS;26988;8;8;8;0;0;0;0;0;Дані отримано: 8;"Гачок TIME ECO TE-24 | 105.0 UAH | В наявності | https://www.foxtrot.com.ua/uk/shop/sadovie_aksessuari_time-eco_gachok--aksesuar-dlya-plyazhnih-parasol-te-24.html
+Кашпо LECHUZA Classico Color 21 White (13170) | 2016.0 UAH | В наявності | https://www.foxtrot.com.ua/ru/shop/tovariy_dlya_doma_lechuza_13170_vazon_v_nabori_bilij_21_klassiko_kolor.html
+Граблі CELLFAST IDEAL (40-281) | 823.0 UAH | В наявності | https://www.foxtrot.com.ua/uk/shop/ruchnoj-sadoviyj-instrument-cellfast-grabli-dlya-listya-ideal-shirina-43sm-163sm-06kg.html";26.2
+https://www.moyo.ua;NO_DATA;1021;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.9
+https://allo.ua;PARTIAL;150000;8;8;1;0;0;0;7;0;Дані отримано: 8;Тумба под телевизор металлическая в стиле Лофт StepLoft Stand-135 | 4650.0 UAH | В наявності | https://allo.ua/ru/products/tumby/tumba-pod-televizor-metallicheskaja-v-stile-loft-steploft-stand-135.html;28.7
+https://ek.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;0.3
+https://epicentrk.ua;NO_DATA;123;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;29.1
+https://hotline.ua;REFERENCE_ONLY;50024;8;8;0;0;0;8;0;0;Дані отримано: 8;;43.1
+https://itbox.ua;NO_DATA;174;8;0;0;0;0;0;0;0;Валюта відсутня або не UAH: 8;;20.7
+https://elmir.ua;ERROR;0;0;0;0;0;0;0;0;0;HTTP 214: 1;;4.6
+https://brain.com.ua;PASS;1724;8;8;6;2;0;0;0;0;Дані отримано: 8;"Конструктор Makerzoid Smart Robot Premium (MKZ-PF-PM) | 3199.0 UAH | В наявності | https://brain.com.ua/ukr/Konstruktor_Makerzoid_Smart_Robot_Premium_MKZ-PF-PM-p1068458.html
+Багатофункціональний пристрій Canon i-SENSYS MF664Cdw (6928C008) | 18737.0 UAH | В наявності | https://brain.com.ua/ukr/Bagatofunkcionalniy_pristriy_Canon_i-SENSYS_MF664Cdw_6928C008-p1318196.html
+Автомобільний компресор Aspiring Storm 4 Power Bank, 22л | 1104.0 UAH | В наявності | https://brain.com.ua/ukr/Avtomobilniy_kompresor_Aspiring_Storm_4_Power_Bank_22l-p1133656.html";30.5
+https://stylus.ua;PASS;163;8;8;8;0;0;0;0;0;Дані отримано: 8;"Телевизор TCL 65C6K | 43299.0 UAH | В наявності | https://stylus.ua/tcl-65c6k-1474626-p1474626c526.html
+Apple iPhone 18 Pro Max 256GB Black (MJXN4AF/A) Discount | 77999.0 UAH | В наявності | https://stylus.ua/apple-iphone-18-pro-max-256gb-black-3p861zfa-discount-p1484710c170.html
+Наушники Google Pixel Buds 2a Hazel | 5599.0 UAH | В наявності | https://stylus.ua/google-pixel-buds-2a-hazel-p1440450c102.html";20.8
+https://telemart.ua;PASS;42892;8;4;4;0;0;0;0;0;"Валюта відсутня або не UAH: 4; Дані отримано: 4";"Комплект чернил ColorWay Epson EW400 4x200ml (CW-EW400SET02) BK/C/M/Y | 549.0 UAH | В наявності | https://telemart.ua/products/colorway-epson-ew400-4x200ml-cw-ew400set02-bkcmy/
+Сетевой коммутатор Mercusys MS108G | 639.0 UAH | В наявності | https://telemart.ua/products/mercusys-ms108g/
+Наушники ColorWay CORE ANC (CW-HBT03BK) Black | 1199.0 UAH | В наявності | https://telemart.ua/products/colorway-core-anc-cw-hbt03bk-black/";29.6
+https://yabluka.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://citrus.ua;PASS;80000;8;8;2;0;6;0;0;0;Дані отримано: 8;"Моноблок Asus P470VAK-BPE5730 Black (90PT03W5-M04XA0) | 59999.0 UAH | Немає в наявності | https://citrus.ua/monobloki/asus-p470vak-bpe5730-90pt03w5-m04xa0-black-795618.html
+Ноутбук Asus ExpertBook P1 P1503CVA-S72821 Misty Grey (90NX0881-M037S0) | 73999.0 UAH | В наявності | https://citrus.ua/noutbuki-i-ultrabuki/asus-expertbook-p1-p1503cva-s72821-90nx0881-m037s0-misty-grey-810527.html
+Ноутбук Thomson Neo 14 Black (UA-P14C4BK128) | 8499.0 UAH | Немає в наявності | https://citrus.ua/noutbuki-i-ultrabuki/thomson-neo-14-ua-p14c4bk128-black-718369.html";27.6
+https://jabko.ua;PASS;117090;8;7;2;0;5;0;0;0;"Дані отримано: 7; Немає offers: 1";"Игровая гарнитура HATOR Hypergang 3 Hi-Res SyncHUB Wireless White (ESH56) (UA) | 4299.0 UAH | Немає в наявності | https://jabko.ua/rus/product/igrova-garnitura-hator-hypergang-3-hi-res-synchub-wireless-white-esh56-ua
+Оперативная память AGI UD138 DDR4 8GB 1x8GB 3200MHz (AGI320008UD138-ST) | 4089.0 UAH | В наявності | https://jabko.ua/rus/product/operatyvna-pamyat-agi-ud138-ddr4-8gb-1x8gb-3200mhz-agi320008ud138-st
+б/у Samsung Galaxy Fold 6 12/1TB (Navy) (Хорошее состояние) | 45500.0 UAH | Немає в наявності | https://jabko.ua/rus/product/bu-samsung-galaxy-fold-6-121tb-navy-global-horoshyi-stan";30.5
+https://istore.ua;NO_DATA;232;8;0;0;0;0;0;0;0;"Немає offers: 6; Не знайдено Product/ціни у статичному HTML: 2";;22.6
+https://apple-room.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://touch.com.ua;PARTIAL;7663;8;4;0;0;0;0;4;0;"Валюта відсутня або не UAH; Некоректна ціна; Ціна відсутня або некоректна: 4; Дані отримано: 3; Немає offers: 1";;43.0
+https://kts.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://f.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTPSConnectionPool(host='f.ua', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLError(1, '[SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl: 1;;0.3
+https://fotos.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTPSConnectionPool(host='fotos.ua', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certifi: 1;;0.3
+https://foto.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://photomag.com.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://ispace.ua;PASS;5452;8;8;2;0;6;0;0;0;Дані отримано: 8;"BANG & OLUFSEN Beoplay H100 Беспроводные наушники, Hourglass Sand | 94900.0 UAH | В наявності | https://ispace.ua/ru/product/besprovodnye-nausniki-bang-olufsen-beoplay-h100-hourglass-sand-1224403
+Крепление LOGITECH TV Mount для камеры MEETUP (L939-001498) | 6299.0 UAH | Немає в наявності | https://ispace.ua/ru/product/kreplenie-logitech-tv-mount-dlia-kamery-meetup-l939-001498-l939-001498
+iPhone 18 Pro Max, 2 ТБ, Чёрный | 164999.0 UAH | Немає в наявності | https://ispace.ua/ru/product/iphone-18-pro-max-2-tb-cernyi-mjy24af-a";19.2
+https://mta.ua;PASS;49;8;6;2;0;0;0;4;0;"Дані отримано: 6; Не знайдено Product/ціни у статичному HTML: 2";"Ноутбук Asus ExpertBook P1 P1503CVA (P1503CVA-S72259) Misty Gray | 37999.0 UAH | В наявності | https://mta.ua/noutbuki/577606-noytbyk-asus-expertbook-p1-p1503cva-p1503cva-s72259-misty-gray
+Ноутбук Asus ExpertBook B1 B1503CVA (B1503CVA-S78924) | 36999.0 UAH | В наявності | https://mta.ua/noutbuki/946344-noytbyk-asus-expertbook-b1-b1503cva-b1503cva-s78924";28.3
+https://can.ua;PASS;734;8;8;8;0;0;0;0;0;Дані отримано: 8;"Мережевий розгалужувач COLORWAY CW-CHE4W 4 розетки, 16А, White | 242.0 UAH | В наявності | https://can.ua/colorway-cw-che4w-4-rozetki-16a-white/p408782/
+Блок живлення 1000W BE QUIET! Pure Power 13 M (BP028EU) | 6489.0 UAH | В наявності | https://can.ua/psu-be-quiet-pure-power-13-m-bp028eu/p391468/
+Електричний конвектор ARDESTO CHH-2000EBG, 2000 Вт | 3666.0 UAH | В наявності | https://can.ua/ardesto-chh-2000ebg/p417575/";20.9
+https://wookie.com.ua;REFERENCE_ONLY;1242;8;8;0;0;0;8;0;0;Дані отримано: 8;;32.8
+https://soundmag.ua;PASS;539;8;3;3;0;0;0;0;0;"Не знайдено Product/ціни у статичному HTML: 5; Дані отримано: 3";"Вініловий програвач Sound One Pop Black | 3999.0 UAH | В наявності | https://soundmag.ua/uk/vinilovyj-proigryvatel-sound-one-pop-black.html
+Hi-Fi плеєр Shanling M0 Pura Orange | 7149.0 UAH | В наявності | https://soundmag.ua/uk/hi-fi-pleer-shanling-m0-pura-orange.html
+Вініловий програвач Tone Turntable Satin Black (with dust cover) | 25599.0 UAH | В наявності | https://soundmag.ua/uk/progravach-vinilu-tone-turntable-satin-black.html";20.9
+https://avic.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://portativ.ua;NO_DATA;208;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;34.7
+https://lucky-link.kiev.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://muzikant.ua;NO_DATA;20571;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;27.5
+https://click.ua;PASS;840;8;8;8;0;0;0;0;0;Дані отримано: 8;"Робот-пилосос Dreame Bot X60 Ultra Complete White (RLX87DE-wh) | 57999.0 UAH | В наявності | https://click.ua/shop/robotminuspilosos-dreame-bot-x60-ultra-complete-white-left-parenthesisrlx87deminuswhright-parenthesis-p302713
+Комп`ютер для стримінгу ASGARD STREAM RTX 5070 Ti 16GB / Ryzen 7 9800X3D / DDR5 32GB / SSD 1TB (ASG-S-5070T-7800) | 195599.0 UAH | В наявності | https://click.ua/shop/kompbacktickyuter-dlya-strimingu-asgard-stream-rtx-5070-ti-16gb-slash-ryzen-7-9800x3d-slash-ddr5-32gb-slash-ssd-1tb-left-parenthesisasgminussminus5070tminus7800right-parenthesis-p572071
+Планшет Apple iPad 11&quot; Wi-Fi 128GB Silver (MD3Y4TY/A) | 26399.0 UAH | В наявності | https://click.ua/shop/planshet-apple-ipad-11quotation-wiminusfi-128gb-silver-left-parenthesismd3y4tyslasharight-parenthesis-p457756";28.6
+https://compx.ua;NO_DATA;35639;8;0;0;0;0;0;0;0;"Валюта відсутня або не UAH; Некоректна ціна: 8";;27.2
+https://artline.ua;NO_DATA;26980;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.5
+https://vencon.ua;PARTIAL;3407;8;2;0;0;0;0;2;0;"Не знайдено Product/ціни у статичному HTML: 6; Дані отримано: 2";;26.3
+https://teploradost.com.ua;REFERENCE_ONLY;4014;8;1;0;0;0;1;0;0;"Не знайдено Product/ціни у статичному HTML: 7; Дані отримано: 1";;34.8
+https://220volt.com.ua;PARTIAL;7436;8;1;0;0;1;0;0;0;"Не знайдено Product/ціни у статичному HTML: 7; Дані отримано: 1";Аккумуляторная батарея BMS Eco Battery 12В, 50 Ач (EWF120.6) | 7611.0 UAH | Немає в наявності | https://220volt.com.ua/akkumulyatornaya-batareya-bms-eco-battery-12v-50-ach-ewf1206/;35.6
+https://electro-market.com.ua;PASS;47398;8;8;6;0;2;0;0;0;Дані отримано: 8;"Заземляющая клемма наборная 6мм.кв. e.tc.z.din.pro.6 p050003 E.NEXT | 45.0 UAH | В наявності | https://electro-market.com.ua/ctproduct/zazemlyajyschaya-klemma-nabornaya-6mm-kv-e-tc-z-din-pro-6-p050003-e-next.html
+УЗО EFI-P4 AC 40/0.5 40A 500mA 10kA тип AC 3 полюса+N 002061642 ETI | 2646.0 UAH | Немає в наявності | https://electro-market.com.ua/ctproduct/yzo-efi-p4-ac-40-0-5-40a-500ma-10ka-tip-ac-3-poljysa-n-002061642-eti.html
+Автоматический выключатель 3A 6kA 1 полюс тип D e.mcb.pro.60.1.D3 p0710003 E.NEXT | 134.0 UAH | В наявності | https://electro-market.com.ua/ctproduct/avtomaticheskii-vikljychatel-3a-6ka-1-poljys-tip-d-e-mcb-pro-60-1-d3-p0710003-e-next.html";26.4
+https://akbplus.com.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://electrica-shop.com.ua;PASS;199596;8;5;5;0;0;0;0;0;"Дані отримано: 5; Некоректна ціна: 3";"Промежуточное реле i.pif.11a E.NEXT купить | Электрика-Шоп | 59.9 UAH | В наявності | https://electrica-shop.com.ua/p158382-razem_modulniy_e-control-p53s_dlya_promezhutochnogo_rele_5a_na_3_gr_kont_i-pif-11a_e-next
+2061880 Eti (ПЗВ Ети) Диференційне реле EFI-P4R 16/0,3 A 10kA (RESET) купити ціна відгуки | Електрика-Шоп | 4057.6 UAH | В наявності | https://electrica-shop.com.ua/ua/p36816-differentsialnoe_rele_uzo_4r_efi-p4r_16-0-3_tip_a_10ka_reset_eti_2061880
+Дифференциальное реле ETI EFI-P4 25/0,5 A 10kA купити 2061541 купить УЗО ЕТИ цена отзывы | Электрика-Шоп | 2810.3 UAH | В наявності | https://electrica-shop.com.ua/p36763-differentsialnoe_rele_uzo_4r_efi-p4_25-0-5_tip_a_10ka_eti_2061541";28.6
+https://voltmarket.ua;PASS;71466;8;8;8;0;0;0;0;0;Дані отримано: 8;"Импульсный источник бесперебойного питания RITAR UPS-P12/15/7 9СH 180W 27285 | 1924.0 UAH | В наявності | https://voltmarket.ua/istochniki-bespereboynogo-pitaniya/ritar/ups-p12-15-7-9sh-180w-27285
+Батарейка GP 9V/6LF22 SUPER ALKALINE (крона) B1/P10 | 71.0 UAH | В наявності | https://voltmarket.ua/batareyka-gp-9v-6lf22-super-alkaline-krona-b1-p10
+Электросчетчик GAMA 100 G1B.164.220.F3.B2.P4.C310.V1 | 3540.0 UAH | В наявності | https://voltmarket.ua/gama/100-g1b-164-220-f3-b2-p4-c310-v1";27.1
+https://instrumentarium.ua;NO_DATA;443;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;20.4
+https://dnipro-m.ua;PASS;9125;8;6;6;0;0;0;0;0;"Дані отримано: 6; Немає offers: 2";"Круг шлифовальный самозацепной Dnipro-M Р120 125 22,2 мм 5 шт/уп | 45.0 UAH | В наявності | https://dnipro-m.ua/ru/tovar/shlifovalnyj-krug-na-lipuchke-125mm-p120/
+Повербанк Dnipro-M P5 5000 mAh | 1098.0 UAH | В наявності | https://dnipro-m.ua/tovar/poverbank-p5-5000-mah/
+Круг шлифовальный самозацепной Dnipro-M Р120 125 22,2 мм 5 шт/уп | 45.0 UAH | В наявності | https://dnipro-m.ua/tovar/shlifovalnyj-krug-na-lipuchke-125mm-p120/";30.7
+https://storgom.ua;NO_DATA;1807;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;42.4
+https://masteram.com.ua;PASS;9497;8;8;4;0;4;0;0;0;Дані отримано: 8;"Клещи переставные Pro'sKit PN-P008 (204 мм) | 329.0 UAH | Немає в наявності | https://masteram.com.ua/ru/slip-channel-pump-pliers-pro-skit-pn-p008-204-mm/
+Прецизионная крестовая отвертка (#0 x 75 мм) Pro'sKit 1PK-081-P5 | 118.0 UAH | Немає в наявності | https://masteram.com.ua/ru/precision-crosshead-screwdriver-0-x-75-mm-pro-skit-1pk-081-p5/
+Отвертка диэлектрическая крестообразная Pro'sKit SD-800-P0 | 165.0 UAH | Немає в наявності | https://masteram.com.ua/ru/pro-skit-sd-800-p0/";26.6
+https://eva.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;4.3
+https://watsons.ua;ERROR;0;0;0;0;0;0;0;0;0;robots redirect rejected: 1;;0.3
+https://maudau.com.ua;PASS;121;8;7;3;0;0;0;4;0;"Дані отримано: 7; Не знайдено Product/ціни у статичному HTML: 1";"Лікер Jack Daniel's Tennessee Apple 0,7л | 999.0 UAH | В наявності | https://maudau.com.ua/product/viski-liker-jack-daniels-tennessee-apple-35-07-l-891698
+Віскі Jack Daniel's 0,05л | 83.49 UAH | В наявності | https://maudau.com.ua/product/viski-jack-daniels-tennessee-old-no7-40-005-l-716864
+Горілка Finlandia 0,7л | 499.0 UAH | В наявності | https://maudau.com.ua/product/horilka-finlandia-40-07-l-216183";29.5
+https://makeup.com.ua;NO_DATA;264;8;0;0;0;0;0;0;8;HTTP 202: 8;;30.4
+https://budynok-igrashok.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://book-ye.com.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;4.3
+https://antoshka.ua;PASS;706;8;8;8;0;0;0;0;0;Дані отримано: 8;"Мініхлібці Trapeza пшеничні зі смаком сиру 90 г | 43.4 UAH | В наявності | https://antoshka.ua/uk/minihlibci-trapeza-pshenichni-zi-smakom-siru-90-g.html
+Туфлі Pablosky Walking tour, р. 31 | 1649.0 UAH | В наявності | https://antoshka.ua/uk/tufli-pablosky-walking-tour-r-31.html
+Набір краси Martinelia Будинок Феї (44375) | 1249.0 UAH | В наявності | https://antoshka.ua/uk/nabir-krasi-martinelia-budinok-fei-44375.html";22.6
+https://yakaboo.ua;PASS;56;8;2;2;0;0;0;0;1;"Не знайдено Product/ціни у статичному HTML: 5; Дані отримано: 2; HTTP 403: 1";"Мовчазна пацієнтка | 369.0 UAH | В наявності | https://yakaboo.ua/ua/movchazna-pacientka.html
+Cерце відьми | 180.0 UAH | В наявності | https://yakaboo.ua/ua/cerce-vid-mi.html";20.3
+https://bi.ua;PARTIAL;271;8;4;0;0;0;0;4;0;"Не знайдено Product/ціни у статичному HTML: 4; Дані отримано: 4";;28.9
+https://book24.ua;NO_DATA;8;6;0;0;0;0;0;0;1;"Не знайдено Product/ціни у статичному HTML: 5; HTTP 404: 1";;17.2
+https://sportmaster.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://veloplaneta.ua;REFERENCE_ONLY;51;8;3;0;0;0;3;0;1;"Не знайдено Product/ціни у статичному HTML: 4; Дані отримано: 3; HTTP 403: 1";;20.4
+https://intertop.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;6.3
+https://velosklad.com.ua;NO_DATA;2609;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.1
+https://md-fashion.com.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;4.4
+https://bags.ua;BLOCKED;0;0;0;0;0;0;0;0;0;"HTTPSConnectionPool(host='bags.ua', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLCertVerificationError(1, ""[SSL: CERTIFICATE_VERIFY_FAILED] certific: 1";;0.4
+https://megasport.ua;PASS;219;8;8;8;0;0;0;0;0;Дані отримано: 8;"Комплект Converse CAU HAT AND SCARF SET | 1660.0 UAH | В наявності | https://megasport.ua/ua/product/converse_cau-hat-and-scarf-set_18e72eb96e59/
+Спортивні штани East Peak women's fleece straight hem pants | 1799.0 UAH | В наявності | https://megasport.ua/ua/product/east-peak_women-s-fleece-straight-hem-pants_54a9a79bcddc/
+Кеди Converse CHUCK TAYLOR ALL STAR MALDEN STREET WEATHERIZED | 3999.0 UAH | В наявності | https://megasport.ua/ua/product/converse_chuck-taylor-all-star-malden-street-weatherized_bccfd2d96171/";22.4
+https://dok.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;12.1
+https://answear.ua;PARTIAL;568;8;7;0;0;0;0;7;0;"Дані отримано: 7; Не знайдено Product/ціни у статичному HTML: 1";;29.5
+https://exist.ua;NO_DATA;275;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;31.4
+https://infoshina.com.ua;PASS;42941;8;6;6;0;0;0;0;2;"Дані отримано: 6; HTTP 403: 2";"Wanda P6167 130/80 R18 72M | 2570.0 UAH | В наявності | https://infoshina.com.ua/wanda-p6167-130-80-r18-72m
+Lassa Competus H/P3 295/35 R21 107Y XL | 9407.0 UAH | В наявності | https://infoshina.com.ua/lassa-competus-h-p3-295-35-r21-107y-xl
+Wanda P6167 4.10 R18 65P | 2170.0 UAH | В наявності | https://infoshina.com.ua/wanda-p6167-410-r18-65p";26.4
+https://prokoleso.ua;PASS;40000;8;4;4;0;0;0;0;0;"Немає offers: 4; Дані отримано: 4";"Passion P9255/35 R20 97W  | 3414.0 UAH | В наявності | https://prokoleso.ua/shiny/kustone-passion-p9-255-35r20-97w.html
+Cinturato P7225/50 R17 94W RunFlat MOE  | 7188.0 UAH | В наявності | https://prokoleso.ua/shiny/pirelli-cinturato-p7-225-50r17-94w-67717.html
+модель Passion P9215/60 R16 95H  | 2418.0 UAH | В наявності | https://prokoleso.ua/ua/shiny/kustone-passion-p9-215-60r16-95h.html";26.6
+https://notebook.com.ua;BLOCKED;0;0;0;0;0;0;0;0;0;"HTTPSConnectionPool(host='notebook.com.ua', port=443): Max retries exceeded with url: /robots.txt (Caused by SSLError(SSLCertVerificationError(1, ""[SSL: CERTIFICATE_VERIFY_FAILED] : 1";;0.4
+https://kasta.ua;PASS;199992;8;8;4;0;0;0;4;0;Дані отримано: 8;"Чехол накладка Ring Holder with Magsafe для iPhone 14 Pro Max - sky blue China (402257571) | 672.0 UAH | В наявності | https://kasta.ua/ru/product/36768905:621/
+Платье кольчуга камни Royal fashion (402491584) | 5500.0 UAH | В наявності | https://kasta.ua/ru/product/36834468:672/
+Мяч для пилатеса EF-1221-BK 25 см, черный, до 130 кг EasyFit (422642953) | 219.0 UAH | В наявності | https://kasta.ua/ru/product/41146624:702/";27.9
+https://shafa.ua;REFERENCE_ONLY;25000;8;8;0;0;0;8;0;0;Дані отримано: 8;;26.2
+https://shina.ua;PARTIAL;9474;8;1;1;0;0;0;0;4;"HTTP 404: 4; Не знайдено Product/ціни у статичному HTML: 3; Дані отримано: 1";Шины Pirelli Cinturato P6 | 1483.0 UAH | В наявності | https://shina.ua/tyres/pirelli-cinturato-p6/;107.5
+https://prom.ua;REFERENCE_ONLY;100000;8;8;0;0;0;8;0;0;Дані отримано: 8;;27.0
+https://bigl.ua;REFERENCE_ONLY;54123;8;7;0;0;0;7;0;0;"Дані отримано: 7; Немає offers: 1";;26.6
+https://novus.online;ERROR;0;0;0;0;0;0;0;0;0;robots redirect rejected: 1;;0.4
+https://fozzyshop.ua;PASS;19864;8;8;7;0;1;0;0;0;"Дані отримано: 7; Некоректна ціна: 1";"Плечики Ekodeo 39см P95004 | 8.99 UAH | В наявності | https://fozzyshop.ua/ru/tovary-dlya-doglyadu-za-odyagom/992906-plechyky-ekodeo-39sm-p95004.html
+Плечики Ekodeo зимові P95007 | 13.99 UAH | В наявності | https://fozzyshop.ua/ru/tovary-dlya-doglyadu-za-odyagom/992908-plechyky-ekodeo-zymovi-p95007.html
+Плечики Ekodeo 42см P95003 | 9.49 UAH | В наявності | https://fozzyshop.ua/ru/tovary-dlya-doglyadu-za-odyagom/992905-plechyky-ekodeo-42sm-p95003.html";26.4
+https://varus.ua;PARTIAL;855;8;8;1;0;0;2;5;0;"Немає offers: 6; Дані отримано: 2";Лосось шматочки розморожений ваговий | 349.9 UAH | В наявності | https://varus.ua/losos;22.0
+https://silpo.ua;PASS;367;8;6;6;0;0;0;0;0;"Дані отримано: 6; Не знайдено Product/ціни у статичному HTML: 2";"Віскі Ballantine's Finest 1л | 869.0 UAH | В наявності | https://silpo.ua/product/viski-ballantine-s-finest-37400
+Качка охолоджена в/у 100г | 24.21 UAH | В наявності | https://silpo.ua/product/kachka-okholodzhena-v-u-457207
+Крабові палички «Премія»® продукт з сурімі заморожені 500г | 118.34 UAH | В наявності | https://silpo.ua/product/krabovi-palychky-premiia-produkt-z-surimi-zamorozheni-326001";21.3
+https://zakaz.ua;REFERENCE_ONLY;100000;8;7;0;0;0;7;0;0;"Дані отримано: 7; Не знайдено Product/ціни у статичному HTML: 1";;29.4
+https://pethouse.ua;REFERENCE_ONLY;4365;8;3;0;0;0;3;0;1;"Не знайдено Product/ціни у статичному HTML: 3; Дані отримано: 3; HTTP 404: 1; Некоректна ціна: 1";;26.8
+https://zoo.com.ua;ERROR;0;0;0;0;0;0;0;0;0;robots redirect rejected: 1;;0.3
+https://zootovary.com;NO_DATA;5;1;0;0;0;0;0;0;1;robots.txt забороняє redirect: 1;;6.3
+https://prostor.ua;BLOCKED;0;0;0;0;0;0;0;0;0;HTTP 403: 1;;0.3
+https://parfums.ua;ERROR;0;0;0;0;0;0;0;0;0;robots redirect rejected: 1;;0.4
+https://masterzoo.ua;PASS;2048;8;6;3;0;3;0;0;0;"Дані отримано: 6; Валюта відсутня або не UAH; Некоректна ціна: 2";"Губка Juwel «bioCarb M» 2 шт. (для внутрішнього фільтра Juwel «Bioflow M») | 429.0 UAH | В наявності | https://masterzoo.ua/ua/catalog/akvariumistika/filtri/juwel/hubka-juwel-biocarb-m-2-sht.-dlia-vnutrenneho-fyltra-juwel-bioflow-m/
+Наповнювач для фільтра KW Zone Dophin «Zeolite» цеоліт 400 г | 163.0 UAH | В наявності | https://masterzoo.ua/ua/catalog/akvariumistika/filtri/kw-zone/napolnytel-dlia-fyltra-kw-zone-dophin-zeolite-tseolyt-400-h/
+Декорація для акваріума Trixie Корінь мопані M (натуральний) | 161.0 UAH | Немає в наявності | https://masterzoo.ua/ua/catalog/akvariumistika/dekoracii-dlya-akvariuma/trixie/dekoratsyia-dlia-akvaryuma-trixie-koren-mopany-m-naturalnaia/";26.3
+https://brocard.ua;PARTIAL;388;8;8;0;6;0;0;2;0;Дані отримано: 8;"Abeille Royale | 2778.0 UAH | Невідомо | https://brocard.ua/ua/product/krem-dlya-shkiri-navkolo-ochey-guerlain-abeille-royale-15-ml-085149
+Cheirosa 71 | 2899.0 UAH | Невідомо | https://brocard.ua/ua/product/nabir-dlya-doglyadu-za-shkiroyu-tila-sol-de-janeiro-cheirosa-71-239811
+Bom Dia Bright | 1199.0 UAH | Невідомо | https://brocard.ua/ua/product/krem-dlya-tila-sol-de-janeiro-bom-dia-bright-75-ml-239712";20.4
+https://agromat.ua;ERROR;0;0;0;0;0;0;0;0;0;robots redirect rejected: 1;;0.4
+https://keramika.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://notino.ua;PARTIAL;548;8;8;0;0;0;0;8;0;Дані отримано: 8;;20.9
+https://leoceramika.com;NO_DATA;338;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.8
+https://svit-matrasiv.com.ua;REFERENCE_ONLY;5352;8;8;0;0;0;8;0;0;Дані отримано: 8;;26.5
+https://taburetka.ua;PASS;543;8;8;2;0;0;6;0;0;Дані отримано: 8;"Шафа купе 2500 мм 3-дверна ""ПВП"" | 17845.0 UAH | В наявності | https://taburetka.ua/36-shafy/shafa-kupe-2500-mm-3-dverna-pvp-20699
+Шафа купе 1800 мм 3-дверна ""ВПВ"" | 13780.0 UAH | В наявності | https://taburetka.ua/36-shafy/shafa-kupe-1800-mm-3-dverna-vpv-20429";21.1
+https://matroluxe.ua;REFERENCE_ONLY;1060;8;8;0;0;0;8;0;0;Дані отримано: 8;;31.8
+https://mebelok.com;NO_DATA;1;1;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 1;;6.4
+https://vivat.com.ua;PASS;59883;8;8;3;0;5;0;0;0;Дані отримано: 8;"Троє поросят. Книжка-панорамка | 180.0 UAH | Немає в наявності | https://vivat.com.ua/product/troye-porosiat-knyzhka-panoramka/
+Околиці та пограниччя | 180.0 UAH | Немає в наявності | https://vivat.com.ua/product/okolytsi-ta-pohranychchia/
+Арво Пярт: З тиші | 345.0 UAH | Немає в наявності | https://vivat.com.ua/product/arvo-piart-z-tyshi/";21.0
+https://knigoland.com.ua;NO_DATA;24;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;28.3
+https://ranok.com.ua;NO_DATA;29;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;20.8
+https://panama.ua;ERROR;0;0;0;0;0;0;0;0;0;HTTP 525: 1;;0.4
+https://chicco.com.ua;PARTIAL;14593;8;6;1;0;2;0;3;0;"Дані отримано: 6; Не знайдено Product/ціни у статичному HTML: 2";"М'яка іграшка ""М'ячик"" | 399.0 UAH | Немає в наявності | https://chicco.com.ua/ua/shop/myagkaya-igrushka-myachik
+Конверт Otto | 4990.0 UAH | В наявності | https://chicco.com.ua/ua/shop/konvert-otto
+Прозрачная сумка White в роддом, 36х25х28 см | 179.0 UAH | Немає в наявності | https://chicco.com.ua/shop/prozrachnaya-sumka-white-v-roddom-36kh25kh28-sm";24.7
+https://gorgany.com;NO_DATA;73;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;22.1
+https://alp.com.ua;NO_DATA;4393;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.2
+https://toys.com.ua;PASS;11624;8;8;2;0;1;0;5;0;Дані отримано: 8;"Набор для лепки ""Fluoric"", 10 цветов (рус) | 92.0 UAH | В наявності | https://toys.com.ua/ru/nabor-dlya-lepki-fluoric-10-tsvetov-ukr-261474
+Дерев'яні пазли-вкладиші Космос 4 пазли на одній дошці | 160.0 UAH | В наявності | https://toys.com.ua/derevyani-pazly-vkladyshi-kosmos-4-pazly-na-odniy-doshtsi-434089
+Конструктор пластиковый Ninja Электрический мех-робот ниндзя 301 деталь (вид B, жёлтый) | 538.0 UAH | Немає в наявності | https://toys.com.ua/ru/konstruktor-plastikovyy-ninja-elektricheskiy-mekh-robot-nindzya-301-detal-vid-b-zhyoltyy-427033";56.1
+https://shambala.com.ua;NO_DATA;693;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.4
+https://atletmarket.com.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://extremstyle.ua;PASS;33012;8;7;6;0;1;0;0;1;"Дані отримано: 7; HTTPSConnectionPool(host='extremstyle.ua', port=443): Read timed out. (read timeout=12): 1";"Бордшорты Rip Curl ( 0EBMBO ) MIRAGE DAY BREAKER 19 2026 | 2449.0 UAH | В наявності | https://extremstyle.ua/ru/product/0ebmbo-mirage-day-breaker-19-2026
+Снаряжение CLIMBING TECHNOLOGY 7X976 Clippy 2016 | 124.0 UAH | В наявності | https://extremstyle.ua/ru/product/7x976-clippy-2016
+Сноуборд BURTON ( 229431 ) BLOSSOM 2026 | 25599.0 UAH | В наявності | https://extremstyle.ua/ru/product/229431-blossom-2026";45.0
+https://tehnoezh.ua;PASS;668;8;8;8;0;0;0;0;0;Дані отримано: 8;"Б/У Ноутбук Apple MacBook Pro 14 M1 Pro Chip 1TB/16GPU/16GB Space Gray 2021 (Відмінний) | 52299.0 UAH | В наявності | https://tehnoezh.ua/ua/b-u-noutbuk-apple-macbook-pro-14-m1-pro-chip-1tb-10cpu-16gpu-space-gray-2021-mkgq3-4.html
+Б/У Apple iPhone 13 Pro 128 Gb Gold (Відмінний) | 18599.0 UAH | В наявності | https://tehnoezh.ua/ua/b-u-apple-iphone-13-pro-128-gb-gold-5.html
+Apple iPhone 18 Pro Max 256 GB Glacier (MJXR4AF/A) | 84999.0 UAH | В наявності | https://tehnoezh.ua/ua/apple-iphone-18-pro-max-256-gb-glacier-kupit.html";20.9
+https://estore.ua;NO_DATA;17628;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;20.4
+https://eplio.com.ua;PASS;14202;8;8;8;0;0;0;0;0;Дані отримано: 8;"Селфи-монопод Remax PRODA PP-P6 Pink | 350.0 UAH | В наявності | https://eplio.com.ua/selfi-monopod-remax-proda-pp-p6-pink.html
+Селфі-монопод Remax P5 Black | 190.0 UAH | В наявності | https://eplio.com.ua/ua/selfi-monopod-remax-p5-black.html
+Селфі-монопод Remax P4 Black | 450.0 UAH | В наявності | https://eplio.com.ua/ua/selfi-monopod-remax-p4-black.html";26.4
+https://motostuff.com.ua;PASS;21957;8;8;3;0;4;0;1;0;Дані отримано: 8;"Аккумулятор для FPV Zeeepower 12000mAh, Li-ion, 6S3P, 22.2V (ZEEE12000-10-6S) | 4160.0 UAH | В наявності | https://motostuff.com.ua/ua/products/akkumulyator-dlya-fpv-zeeepower-12000mah-li-ion-6s3p/
+Монопод-трипод Pgytech Action Camera Extension Pole Tripod Plus (P-GM-118) | 1086.0 UAH | В наявності | https://motostuff.com.ua/ua/products/monopod-tripod-pgytech-action-camera-extension-pole-tripod-plus-p-gm-118/
+Защита плечей RST C-TOUR+ 2055 Hex Shoulder Protector CE L2 | 580.0 UAH | Немає в наявності | https://motostuff.com.ua/products/zashchita-plechey-rst-c-tour-2055-hex-shoulder-protector-ce-l2/";24.3
+https://veliki.com.ua;NO_DATA;4084;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;40.5
+https://klimat.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://aquacity.com.ua;NO_DATA;29359;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.4
+https://santehrai.com.ua;ERROR;0;0;0;0;0;0;0;0;0;HTTP 500: 1;;0.4
+https://air-conditioner.ua;PASS;279;8;8;8;0;0;0;0;0;Дані отримано: 8;"Кондиционер Cooper&amp;Hunter CH-S12FTXF2-NG Vital | 26499.0 UAH | В наявності | https://air-conditioner.ua/konditsioner-cooper-hunter-ch-s12ftxf-ng.html
+Кондиционер Olmo OSH-09FRH3 Edge Deluxe | 18399.0 UAH | В наявності | https://air-conditioner.ua/konditsioner-olmo-osh-09frh3.html
+Кондиционер Cooper&amp;Hunter CH-S12FTXF2-NG Vital | 26499.0 UAH | В наявності | https://air-conditioner.ua/konditsioner-cooper-hunter-ch-s12ftxf-ng.html#comments";20.3
+https://santehsklad.com.ua;NO_DATA;686;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.8
+https://ukrparts.com.ua;NO_DATA;21721;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;26.3
+https://autoklad.ua;NO_DATA;794;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;22.5
+https://akumulyatory.ua;ERROR;0;0;0;0;0;0;0;0;0;[Errno 11001] getaddrinfo failed: 1;;0.0
+https://japan-cars.com.ua;NO_DATA;465;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;28.2
+https://130.com.ua;PASS;35789;8;8;5;0;3;0;0;0;Дані отримано: 8;"Верстат Vulkan VLK-20F1 (DP1520F) свердлильний | 23962.0 UAH | В наявності | https://130.com.ua/uk/product/vulkan-vlk-20f1-dp1520f/
+Ланцюги протиковзання Pewag Brenta-C 4x4 XMR 81 V (12363) для позашляховиків | 6546.0 UAH | Немає в наявності | https://130.com.ua/uk/product/pewag-brenta-c-4x4-xmr-81-v/
+Моторное масло полусинтетическое Liqui Moly Marine 4T Motor Oil 10W-40 — 1 л | 939.0 UAH | В наявності | https://130.com.ua/product/semi-synthetic-motor-oil-liqui-moly-marine-4t-motor-oil-10w-40-1-l/";18.3
+https://avtozvuk.ua;NO_DATA;11945;8;0;0;0;0;0;0;0;Не знайдено Product/ціни у статичному HTML: 8;;42.9
