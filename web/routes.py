@@ -1,5 +1,5 @@
 from flask import render_template,request,abort,redirect
-import time,threading
+import time,threading,statistics,math
 from services.performance import cached, summary
 from services.resource_monitor import snapshot
 from services import scanner
@@ -41,8 +41,20 @@ def register(app,db,lock,language):
   for key,rows in all_groups.items():
    n=len({intel.host(x) for x in rows}); watched=any(x['target'] is not None for x in rows)
    if (compare and n<2) or (not compare and n>1 and not watched) or not any(q in x['name'].casefold() for x in rows):continue
-   result.append(dict(rows=rows,n=n,key=key,price=min(x['price'] for x in rows),watched=watched))
-  result.sort(key=lambda x:x['price']);pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),coverage=sorted(coverage.items()),offer_count=sum(len(v) for v in all_groups.values()),q=q,pn=pn,more=len(result)>pn*50)
+   current={}
+   for x in rows:
+    if intel.fresh(x) and math.isfinite(x['price']) and x['price']>0:
+     h=intel.host(x)
+     if h not in current or x['price']<current[h]['price']:current[h]=x
+   prices=sorted(x['price'] for x in current.values()); spread=None; discount=None; ref=None
+   if len(prices)>=2:
+    ref=statistics.median(prices[1:]);spread=prices[-1]-prices[0];discount=100*(ref-prices[0])/ref
+   result.append(dict(rows=rows,n=n,key=key,price=min(x['price'] for x in rows),watched=watched,live=len(prices),low=prices[0] if prices else None,high=prices[-1] if prices else None,ref=ref,spread=spread,discount=discount,pct=100*spread/prices[-1] if spread is not None else None))
+  order=request.args.get('sort','discount' if compare else 'low'); fields={'discount':'discount','spread':'spread','pct':'pct','stores':'n','low':'price'}
+  if order not in fields:order='discount' if compare else 'low'
+  field=fields[order];result.sort(key=lambda x:(x[field] is None, (x[field] or 0)*(1 if order=='low' else -1),x['key']))
+  pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),coverage=sorted(coverage.items()),offer_count=sum(len(v) for v in all_groups.values()),q=q,pn=pn,more=len(result)>pn*50,order=order)
+
  @app.post('/watch/<int:oid>')
  def watch(oid):
   with db() as c:
