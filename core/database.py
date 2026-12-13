@@ -25,3 +25,6 @@ def initialize():
 
  from services import sources
  sources.init(db)
+
+ from services import intelligence
+ intelligence.init(db)

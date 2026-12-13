@@ -2,7 +2,7 @@ from flask import render_template,request,abort,redirect
 import time,threading
 from services import scanner
 def register(app,db,lock,language):
- nav=[('/','Огляд'),('/catalog','Каталог'),('/findings','Знахідки'),('/stores','Магазини'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
+ nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
  def page(body,active,**kw):return render_template(body,nav=nav,active=active,**kw)
  @app.get('/')
  def overview():
@@ -21,13 +21,57 @@ def register(app,db,lock,language):
   return page('empty_history.html','/catalog',rows=rows,stores=stores,q=q,store=store)
  @app.get('/offer/<int:oid>')
  def offer(oid):
+  return detail(oid)
+ from services import intelligence as intel
+ def detail(oid):
+  rows=next((v for v in intel.groups(db).values() if any(x['id']==oid for x in v)),None)
+  if not rows:abort(404)
+  days=request.args.get('days',30,type=int);days=days if days in (7,30,90,365) else 30
+  return page('intelligence.html','/compare' if len({intel.host(x) for x in rows})>1 else '/monitor',mode='detail',rows=rows,selected=next(x for x in rows if x['id']==oid),days=days,series=[dict(name=x['store'],points=intel.series(db,x['id'],days)) for x in rows])
+ @app.get('/compare')
+ @app.get('/monitor')
+ def products():
+  compare=request.path=='/compare';q=request.args.get('q','').casefold();result=[]
+  for key,rows in intel.groups(db).items():
+   n=len({intel.host(x) for x in rows}); watched=any(x['target'] is not None for x in rows)
+   if (compare and n<2) or (not compare and n>1 and not watched) or not any(q in x['name'].casefold() for x in rows):continue
+   result.append(dict(rows=rows,n=n,key=key,price=min(x['price'] for x in rows),watched=watched))
+  result.sort(key=lambda x:x['price']);return page('intelligence.html',request.path,mode='list',groups=result[:500],total=len(result),q=q)
+ @app.post('/watch/<int:oid>')
+ def watch(oid):
   with db() as c:
-   r=c.execute('SELECT o.*,s.name store FROM offers20 o JOIN sources s ON s.id=o.source WHERE o.id=?',(oid,)).fetchone()
-   if not r:abort(404)
-   hist=c.execute('SELECT * FROM (SELECT * FROM history20 WHERE offer=? ORDER BY ts DESC LIMIT 200) ORDER BY ts',(oid,)).fetchall()
-  if not hist: return page('empty_history.html',"/catalog")
-  lo=min(x['price'] for x in hist);hi=max(x['price'] for x in hist); t0=hist[0]['ts'];t1=hist[-1]['ts']; pts=' '.join(f'{65+520*(x["ts"]-t0)/max(1,t1-t0):.1f},{185-140*(x["price"]-lo)/max(1,hi-lo):.1f}' for x in hist)
-  return page('empty_history.html','/catalog',r=r,hist=hist,lo=lo,hi=hi,t0=t0,t1=t1,pts=pts)
+   if not c.execute('SELECT 1 FROM offers20 WHERE id=?',(oid,)).fetchone():abort(404)
+   if 'remove' in request.form:c.execute('DELETE FROM watchlist WHERE offer=?',(oid,))
+   else:
+    target=request.form.get('target',type=float)
+    if target is None or not 0<target<1e9:abort(400)
+    c.execute('INSERT OR REPLACE INTO watchlist VALUES(?,?)',(oid,target))
+  return redirect('/offer/'+str(oid))
+ @app.get('/resources')
+ def resources_page():return page('intelligence.html','/resources',mode='resources',r=intel.resources(db))
+ @app.post('/resources/action')
+ def resources_action():
+  if not lock.acquire(False):return 'Сканування триває. Повторіть пізніше.',409
+  try:
+   action=request.form.get('action')
+   if action=='backup':intel.backup(db)
+   elif action=='cleanup':intel.cleanup(db)
+   elif action=='vacuum':
+    r=intel.resources(db)
+    if r['free']<r['size']*2:return 'Недостатньо місця',409
+    intel.backup(db)
+    with db() as c:c.execute('VACUUM')
+   else:abort(400)
+  finally:lock.release()
+  return redirect('/resources')
+ @app.route('/notifications',methods=['GET','POST'])
+ def notifications():
+  if request.method=='POST':
+   cfg={k:request.form.get(k,type=float) for k in intel.DEFAULTS if k!='telegram'};cfg['telegram']=int('telegram' in request.form)
+   if any(v is None or not 0<v<1e9 for k,v in cfg.items() if k!='telegram') or cfg['discount']>99 or cfg['stores']<2 or cfg['stores']%1 or cfg['minimum']>cfg['maximum']:abort(400)
+   with db() as c:c.executemany('INSERT OR REPLACE INTO intelligence_settings VALUES(?,?)',cfg.items())
+   return redirect('/notifications')
+  return page('intelligence.html','/notifications',mode='notifications',cfg=intel.settings(db))
  @app.get('/findings')
  def findings():
   with db() as c:rows=c.execute('SELECT s.*,o.name,o.url FROM signals20 s JOIN offers20 o ON o.id=s.offer WHERE s.ts>? ORDER BY s.ts DESC',(int(time.time())-86400,)).fetchall()

@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import requests
 from defusedxml import ElementTree as ET
 from core.database import db
-from services import sources
+from services import sources, intelligence
 from services import queue as smart, sales as flash, filters as pro, history, market, anomaly
 from parsers import universal
 from parsers.discovery import Fetcher
@@ -62,6 +62,7 @@ def scan_one(r):
      if not pro.allowed(db,sid,sku,name,p):continue
      with db() as c:
       c.execute('INSERT OR REPLACE INTO parser_observations VALUES(?,?,?,?,?,?,?)',(sid,sku,name,url,p,availability,int(time.time())))
+     intelligence.observe(db,sid,sku,url,gtin,availability)
      if availability!='В наявності':
       with db() as c: c.execute('DELETE FROM signals20 WHERE offer IN (SELECT id FROM offers20 WHERE source=? AND sku=? AND url=?)',(sid,sku,url))
       logging.info('%s: %s — %s грн',availability,page,p);continue
@@ -69,6 +70,7 @@ def scan_one(r):
      if not pro.allowed(db,sid,sku,name,p):continue
      now=int(time.time()); count+=1; message=None
      oid=history.record(db,sid,sku,name,url,p)
+     intelligence.observe(db,sid,sku,url,gtin,availability)
      anomaly.assess(db,oid,p,name,gtin,float(os.getenv('MIN_DISCOUNT','50')))
      with db() as c:
       c.execute('INSERT INTO prices VALUES(?,?,?,?,?,?)',(sid,sku,name,url,p,now))
@@ -99,6 +101,7 @@ def scan():
    except Exception as e:
     with db() as c: c.execute('UPDATE sources SET status=? WHERE id=?',(str(e)[:200],s['id']))
   auto_scan()
+  intelligence.tick(db)
  finally: lock.release()
 def notify(msg):
  token=os.getenv('TG_TOKEN'); chat=os.getenv('TG_CHAT_ID')
