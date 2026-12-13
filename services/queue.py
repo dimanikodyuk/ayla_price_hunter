@@ -16,8 +16,11 @@ def queue_pages(db,f,base):
  with db() as c: state=c.execute('SELECT refreshed FROM discovery_state WHERE base=?',(base,)).fetchone()
  if not state or now-state[0]>86400:
   pages,total=discover(f,base,all_pages=True)
-  with db() as c:
-   c.executemany('INSERT OR IGNORE INTO url_queue(base,url,priority) VALUES(?,?,?)',((base,u, 10*bool(PRIORITY.search(u))+2-rank_url(u)+3*(lang_rank(u)==0)) for u in pages)); c.execute('INSERT OR REPLACE INTO discovery_state VALUES(?,?)',(base,now))
+  from itertools import islice
+  entries=iter((base,u,10*bool(PRIORITY.search(u))+2-rank_url(u)+3*(lang_rank(u)==0)) for u in pages)
+  while batch:=list(islice(entries,500)):
+   with db() as c:c.executemany('INSERT OR IGNORE INTO url_queue(base,url,priority) VALUES(?,?,?)',batch)
+  with db() as c:c.execute('INSERT OR REPLACE INTO discovery_state VALUES(?,?)',(base,now))
  with db() as c:
   rows=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority>=100 ORDER BY checked LIMIT 8',(base,now-900)).fetchall(); rows+=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority<100 ORDER BY (checked=0) DESC, priority DESC, checked LIMIT ?',(base,now-3600,240)).fetchall(); total=c.execute('SELECT count(*) FROM url_queue WHERE base=?',(base,)).fetchone()[0]
  return market.diversify([r[0] for r in rows],24),total

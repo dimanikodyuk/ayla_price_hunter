@@ -1,5 +1,6 @@
 from flask import render_template,request,abort,redirect
 import time,threading
+from services.performance import cached
 from services import scanner
 def register(app,db,lock,language):
  nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
@@ -15,16 +16,16 @@ def register(app,db,lock,language):
   threading.Thread(target=scanner.scan,daemon=True).start();return redirect('/')
  @app.get('/catalog')
  def catalog():
-  q=request.args.get('q',''); store=request.args.get('store',''); order={'low':'o.price ASC','high':'o.price DESC'}.get(request.args.get('sort'),'o.ts DESC')
+  pn=max(1,request.args.get('page',1,type=int)); q=request.args.get('q',''); store=request.args.get('store',''); order={'low':'o.price ASC','high':'o.price DESC'}.get(request.args.get('sort'),'o.ts DESC')
   with db() as c:
-   rows=c.execute('SELECT o.*,s.name store FROM offers20 o JOIN sources s ON s.id=o.source WHERE o.name LIKE ? AND (?=\'\' OR s.name=?) AND NOT EXISTS(SELECT 1 FROM hidden_products h WHERE h.source=o.source AND h.sku=o.sku) ORDER BY '+order+' LIMIT 500',('%'+q+'%',store,store)).fetchall(); stores=c.execute('SELECT DISTINCT s.name FROM offers20 o JOIN sources s ON s.id=o.source ORDER BY s.name').fetchall()
-  return page('empty_history.html','/catalog',rows=rows,stores=stores,q=q,store=store)
+   rows=c.execute('SELECT o.*,s.name store FROM offers20 o JOIN sources s ON s.id=o.source WHERE o.name LIKE ? AND (?=\'\' OR s.name=?) AND NOT EXISTS(SELECT 1 FROM hidden_products h WHERE h.source=o.source AND h.sku=o.sku) ORDER BY '+order+' LIMIT 51 OFFSET ?',('%'+q+'%',store,store,(pn-1)*50)).fetchall(); stores=c.execute('SELECT DISTINCT s.name FROM offers20 o JOIN sources s ON s.id=o.source ORDER BY s.name').fetchall()
+  return page('empty_history.html','/catalog',rows=rows[:50],stores=stores,q=q,store=store,pn=pn,more=len(rows)>50)
  @app.get('/offer/<int:oid>')
  def offer(oid):
   return detail(oid)
  from services import intelligence as intel
  def detail(oid):
-  rows=next((v for v in intel.groups(db).values() if any(x['id']==oid for x in v)),None)
+  rows=next((v for v in cached("groups",lambda:intel.groups(db),30).values() if any(x['id']==oid for x in v)),None)
   if not rows:abort(404)
   days=request.args.get('days',30,type=int);days=days if days in (7,30,90,365) else 30
   return page('intelligence.html','/compare' if len({intel.host(x) for x in rows})>1 else '/monitor',mode='detail',rows=rows,selected=next(x for x in rows if x['id']==oid),days=days,series=[dict(name=x['store'],points=intel.series(db,x['id'],days)) for x in rows])
@@ -32,11 +33,11 @@ def register(app,db,lock,language):
  @app.get('/monitor')
  def products():
   compare=request.path=='/compare';q=request.args.get('q','').casefold();result=[]
-  for key,rows in intel.groups(db).items():
+  for key,rows in cached("groups",lambda:intel.groups(db),30).items():
    n=len({intel.host(x) for x in rows}); watched=any(x['target'] is not None for x in rows)
    if (compare and n<2) or (not compare and n>1 and not watched) or not any(q in x['name'].casefold() for x in rows):continue
    result.append(dict(rows=rows,n=n,key=key,price=min(x['price'] for x in rows),watched=watched))
-  result.sort(key=lambda x:x['price']);return page('intelligence.html',request.path,mode='list',groups=result[:500],total=len(result),q=q)
+  result.sort(key=lambda x:x['price']);pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),q=q,pn=pn,more=len(result)>pn*50)
  @app.post('/watch/<int:oid>')
  def watch(oid):
   with db() as c:
@@ -48,7 +49,7 @@ def register(app,db,lock,language):
     c.execute('INSERT OR REPLACE INTO watchlist VALUES(?,?)',(oid,target))
   return redirect('/offer/'+str(oid))
  @app.get('/resources')
- def resources_page():return page('intelligence.html','/resources',mode='resources',r=intel.resources(db))
+ def resources_page():return page('intelligence.html','/resources',mode='resources',r=cached("resources",lambda:intel.resources(db),60))
  @app.post('/resources/action')
  def resources_action():
   if not lock.acquire(False):return 'Сканування триває. Повторіть пізніше.',409
@@ -98,7 +99,6 @@ def register(app,db,lock,language):
   with db() as c:
    rows=c.execute('SELECT * FROM market18_refs ORDER BY ts DESC LIMIT 200').fetchall()
    count=c.execute('SELECT count(*) FROM market18_refs WHERE ts>?',(int(time.time())-86400,)).fetchone()[0]
-   c.execute('CREATE TABLE IF NOT EXISTS market_hints(offer INTEGER PRIMARY KEY,reference REAL,ts INTEGER)')
    matched=c.execute('SELECT h.*,o.name,o.price FROM market_hints h JOIN offers20 o ON o.id=h.offer WHERE h.ts>? ORDER BY h.ts DESC',(int(time.time())-86400,)).fetchall()
   return page('empty_history.html',"/market",rows=rows,count=count,matched=matched)
 

@@ -3,9 +3,14 @@ from pathlib import Path
 from services import history, queue as smart, sales as flash, filters as pro, market
 from parsers.discovery import SEEDS
 DB=Path(__file__).resolve().parents[1]/'prices.sqlite3'
+class Connection(sqlite3.Connection):
+ def __exit__(self,*args):
+  try:return super().__exit__(*args)
+  finally:self.close()
 def db():
- c=sqlite3.connect(DB,timeout=30); c.row_factory=sqlite3.Row; return c
+ c=sqlite3.connect(DB,timeout=5,factory=Connection); c.row_factory=sqlite3.Row; c.execute("PRAGMA synchronous=NORMAL"); return c
 def initialize():
+ with db() as c:c.execute("PRAGMA journal_mode=WAL")
  with db() as c:
   c.executescript('''CREATE TABLE IF NOT EXISTS sources(id INTEGER PRIMARY KEY,name TEXT,url TEXT UNIQUE,status TEXT DEFAULT 'Очікування'); CREATE TABLE IF NOT EXISTS prices(source INTEGER,sku TEXT,name TEXT,url TEXT,price REAL,ts INTEGER); CREATE INDEX IF NOT EXISTS ix ON prices(source,sku,ts); CREATE TABLE IF NOT EXISTS deals(id INTEGER PRIMARY KEY,source INTEGER,sku TEXT,name TEXT,url TEXT,price REAL,reference REAL,ts INTEGER, UNIQUE(source,sku,price));''')
  with db() as c:
@@ -28,3 +33,6 @@ def initialize():
 
  from services import intelligence
  intelligence.init(db)
+
+ with db() as c:
+  c.executescript("CREATE TABLE IF NOT EXISTS market_hints(offer INTEGER PRIMARY KEY,reference REAL,ts INTEGER); CREATE INDEX IF NOT EXISTS perf_history_ts ON history20(ts); CREATE INDEX IF NOT EXISTS perf_offer_ts ON offers20(ts); CREATE INDEX IF NOT EXISTS perf_offer_price ON offers20(price); CREATE INDEX IF NOT EXISTS perf_queue_checked ON url_queue(checked); CREATE INDEX IF NOT EXISTS perf_observation_ts ON parser_observations(ts); CREATE INDEX IF NOT EXISTS perf_events_ts ON events(ts);")

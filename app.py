@@ -12,6 +12,8 @@ def create_app():
  app=Flask(__name__,template_folder='web/templates',static_folder='web/static')
  app.add_template_filter(localization.display,'uk_name')
  register(app,db,scanner.lock,localization)
+ from services.performance import install
+ install(app,db)
  return app
 if __name__=='__main__':
  app=create_app()
