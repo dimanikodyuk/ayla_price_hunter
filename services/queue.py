@@ -14,10 +14,10 @@ def event(db,base,msg):
 def admissible(url):
  p=urlsplit(url)
  return p.scheme=='https' and not p.query and not p.fragment and not re.search(r'/(?:filter|filters|blog|news|help|faq|login|cart|search)(?:/|$)',p.path,re.I)
-def queue_pages(db,f,base):
+def queue_pages(db,f,base,budget=24,quarantine=False):
  now=int(time.time())
  with db() as c: state=c.execute('SELECT refreshed FROM discovery_state WHERE base=?',(base,)).fetchone()
- if not state or now-state[0]>86400:
+ if not quarantine and (not state or now-state[0]>86400):
   pages,total=discover(f,base,all_pages=True)
   pages=[u for u in pages if admissible(u)]
   cap=max(1000,int(os.getenv("QUEUE_MAX_PER_STORE","30000")))
@@ -30,7 +30,11 @@ def queue_pages(db,f,base):
   with db() as c:c.execute('INSERT OR REPLACE INTO discovery_state VALUES(?,?)',(base,now))
  with db() as c:
   rows=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority>=100 ORDER BY checked LIMIT 8',(base,now-900)).fetchall(); rows+=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority<100 ORDER BY (checked=0) DESC, priority DESC, checked LIMIT ?',(base,now-3600,240)).fetchall(); total=c.execute('SELECT count(*) FROM url_queue WHERE base=?',(base,)).fetchone()[0]
- return market.diversify([r[0] for r in rows],24),total
+ with db() as c: known=[r[0] for r in c.execute("SELECT url FROM url_queue WHERE base=? AND priority>=100 AND checked<? ORDER BY checked LIMIT ?",(base,now-900,max(1,budget//2)))]
+ return (known+market.diversify([r[0] for r in rows if r[0] not in known],budget-len(known)))[:budget],total
+
+def promote(db,base,url):
+ with db() as c:c.execute("UPDATE url_queue SET priority=100 WHERE base=? AND url=?",(base,url))
 
 def checked(db,base,url):
  with db() as c:c.execute('UPDATE url_queue SET checked=? WHERE base=? AND url=?',(int(time.time()),base,url))

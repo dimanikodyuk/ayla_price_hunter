@@ -4,7 +4,7 @@ from services.performance import cached, summary
 from services.resource_monitor import snapshot
 from services import scanner
 def register(app,db,lock,language):
- nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
+ nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/queue-quality','Якість джерел'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
  def page(body,active,**kw):return render_template(body,nav=nav,active=active,**kw)
  @app.get('/')
  def overview():
@@ -34,11 +34,15 @@ def register(app,db,lock,language):
  @app.get('/monitor')
  def products():
   compare=request.path=='/compare';q=request.args.get('q','').casefold();result=[]
-  for key,rows in cached("groups",lambda:intel.groups(db),30).items():
+  all_groups=cached("groups",lambda:intel.groups(db),30)
+  coverage={}
+  for key,rows in all_groups.items():
+   nstores=len({intel.host(x) for x in rows});coverage[nstores]=coverage.get(nstores,0)+1
+  for key,rows in all_groups.items():
    n=len({intel.host(x) for x in rows}); watched=any(x['target'] is not None for x in rows)
    if (compare and n<2) or (not compare and n>1 and not watched) or not any(q in x['name'].casefold() for x in rows):continue
    result.append(dict(rows=rows,n=n,key=key,price=min(x['price'] for x in rows),watched=watched))
-  result.sort(key=lambda x:x['price']);pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),q=q,pn=pn,more=len(result)>pn*50)
+  result.sort(key=lambda x:x['price']);pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),coverage=sorted(coverage.items()),offer_count=sum(len(v) for v in all_groups.values()),q=q,pn=pn,more=len(result)>pn*50)
  @app.post('/watch/<int:oid>')
  def watch(oid):
   with db() as c:
@@ -79,6 +83,40 @@ def register(app,db,lock,language):
   with db() as c:rows=c.execute('SELECT s.*,o.name,o.url FROM signals20 s JOIN offers20 o ON o.id=s.offer WHERE s.ts>? ORDER BY s.ts DESC',(int(time.time())-86400,)).fetchall()
   return page('register.html','/findings',rows=rows)
 
+ from services import quality
+ @app.get('/queue-quality')
+ def queue_quality():
+  threshold=quality.minimum(db)
+  with db() as c:
+   states={r['base']:dict(r) for r in c.execute('SELECT * FROM quality_state')}
+   rows=[dict(r) for r in c.execute('SELECT url,enabled FROM auto_sources ORDER BY url')]
+  for r in rows:
+   state=states.get(r['url']); r.update(score=state['score'] if state else None,n=state['n'] if state else 0,mode=quality.policy(state,threshold)[2])
+  return page('quality.html','/queue-quality',rows=rows,minimum=threshold,preview=None)
+ @app.post('/queue-quality/settings')
+ def quality_settings():
+  value=request.form.get('minimum',50,type=int)
+  if not 0<=value<=100:abort(400)
+  with db() as c:c.execute('UPDATE quality_config SET minimum=? WHERE id=1',(value,))
+  return redirect('/queue-quality')
+ @app.post('/queue-quality/cleanup')
+ def quality_cleanup():
+  if not lock.acquire(False):return 'Сканування активне. Спробуйте після завершення циклу.',409
+  try:
+   if request.form.get('apply')=='yes':
+    from core.database import DB
+    import sqlite3, shutil
+    if shutil.disk_usage(DB.parent).free < DB.stat().st_size*2: return 'Недостатньо місця для резервної копії',409
+    target=DB.with_name('queue-backup-'+str(time.time_ns())+'.sqlite3')
+    with db() as c:
+     dest=sqlite3.connect(target)
+     try:c.backup(dest)
+     finally:dest.close()
+    n=quality.cleanup(db,True)
+    return page('quality.html','/queue-quality',rows=[],minimum=quality.minimum(db),preview=None,message=f'Видалено {n} URL. Копія: {target.name}')
+   n=quality.cleanup(db)
+   return page('quality.html','/queue-quality',rows=[],minimum=quality.minimum(db),preview=n)
+  finally:lock.release()
  @app.get("/stores")
  def stores_page():
   with db() as c: return page('empty_history.html',"/stores",registry=c.execute("SELECT * FROM source_registry ORDER BY available DESC, url").fetchall(),auto=c.execute('SELECT * FROM auto_sources').fetchall(), candidates=c.execute('SELECT c.*,t.result FROM candidates c LEFT JOIN source_trials t ON t.url=c.url ORDER BY c.found').fetchall(), sources=c.execute('SELECT * FROM sources WHERE url NOT IN (SELECT url FROM auto_sources)').fetchall())

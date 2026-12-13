@@ -8,26 +8,23 @@ DEFAULTS={'discount':25,'saving':500,'minimum':500,'maximum':10000,'stores':3,'d
 def init(db):
  with db() as c:
   c.executescript('''CREATE TABLE IF NOT EXISTS product_identity(offer INTEGER PRIMARY KEY,gtin TEXT, status TEXT, ts INTEGER); CREATE TABLE IF NOT EXISTS watchlist(offer INTEGER PRIMARY KEY,target REAL); CREATE TABLE IF NOT EXISTS daily_prices(offer INTEGER,day INTEGER,low REAL,high REAL,last REAL,last_ts INTEGER,n INTEGER,PRIMARY KEY(offer,day)); CREATE TABLE IF NOT EXISTS resource_samples(ts INTEGER PRIMARY KEY,bytes INTEGER,free INTEGER); CREATE TABLE IF NOT EXISTS intelligence_settings(key TEXT PRIMARY KEY,value REAL); CREATE TABLE IF NOT EXISTS notification_log(key TEXT PRIMARY KEY,ts INTEGER);''')
+  for col in ('brand','mpn'):
+   if col not in [r[1] for r in c.execute('PRAGMA table_info(product_identity)')]:c.execute("ALTER TABLE product_identity ADD COLUMN "+col+" TEXT DEFAULT ''")
   c.executemany('INSERT OR IGNORE INTO intelligence_settings VALUES(?,?)',DEFAULTS.items())
 def settings(db):
  with db() as c:return dict(c.execute('SELECT key,value FROM intelligence_settings'))
 def valid_gtin(s):
  s=str(s or '')
  return s.zfill(14) if len(s) in (8,12,13,14) and s.isdigit() and sum(int(x)*(3 if i%2==0 else 1) for i,x in enumerate(reversed(s[:-1])))%10==(10-int(s[-1]))%10 else ''
-def observe(db,source,sku,url,gtin,status):
+def observe(db,source,sku,url,gtin,status,brand="",mpn=""):
  from services.history import identity
  with db() as c:
-  c.execute('INSERT INTO product_identity SELECT id,?,?,? FROM offers20 WHERE source=? AND sku=? AND url=? ON CONFLICT(offer) DO UPDATE SET gtin=excluded.gtin,status=excluded.status,ts=excluded.ts',(valid_gtin(gtin),status,int(time.time()),source,sku,identity(url)))
+  c.execute("INSERT INTO product_identity(offer,gtin,status,ts,brand,mpn) SELECT id,?,?,?,?,? FROM offers20 WHERE source=? AND sku=? AND url=? ON CONFLICT(offer) DO UPDATE SET gtin=excluded.gtin,status=excluded.status,ts=excluded.ts,brand=CASE WHEN excluded.brand!='' THEN excluded.brand ELSE product_identity.brand END,mpn=CASE WHEN excluded.mpn!='' THEN excluded.mpn ELSE product_identity.mpn END",(valid_gtin(gtin),status,int(time.time()),brand,mpn,source,sku,identity(url)))
 def offers(db):
- with db() as c:return [dict(r) for r in c.execute('''SELECT o.*,s.name store,s.url base,coalesce(i.gtin,'') gtin,coalesce(i.status,'Невідомо') status,coalesce(i.ts,0) observed,w.target FROM offers20 o JOIN sources s ON s.id=o.source LEFT JOIN product_identity i ON i.offer=o.id LEFT JOIN watchlist w ON w.offer=o.id WHERE NOT EXISTS(SELECT 1 FROM hidden_products h WHERE h.source=o.source AND h.sku=o.sku)''')]
+ with db() as c:return [dict(r) for r in c.execute('''SELECT o.*,s.name store,s.url base,coalesce(i.gtin,'') gtin,coalesce(i.brand,'') brand,coalesce(i.mpn,'') mpn,coalesce(i.status,'Невідомо') status,coalesce(i.ts,0) observed,w.target FROM offers20 o JOIN sources s ON s.id=o.source LEFT JOIN product_identity i ON i.offer=o.id LEFT JOIN watchlist w ON w.offer=o.id WHERE NOT EXISTS(SELECT 1 FROM hidden_products h WHERE h.source=o.source AND h.sku=o.sku)''')]
 def groups(db):
- rows=offers(db); grouped={}
- for r in rows:
-  # Exact normalized names are only provisional; never used for alerts.
-  name=' '.join(re.findall(r'\w+',r['name'].casefold()))
-  key='g:'+r['gtin'] if r['gtin'] else 'n:'+name if re.search(r'\d',name) else 'o:'+str(r['id'])
-  grouped.setdefault(key,[]).append(r)
- return grouped
+ from services.product_matching import group
+ return group(offers(db))
 def host(r):return (urlsplit(r['base']).hostname or r['base']).removeprefix('www.')
 def fresh(r):return r['status']=='В наявності' and time.time()-r['observed']<DAY
 def series(db,oid,days):
@@ -93,8 +90,8 @@ def tick(db):
   for o in sorted(rows,key=lambda x:x['price'],reverse=True):
    if fresh(o):current[host(o)]=o
   for o in current.values():
-   others=[x['price'] for h,x in current.items() if h!=host(o)];ref=statistics.median(others) if others else 0
-   target=o['target'] is not None and o['price']<=o['target']; deal=key.startswith('g:') and len(current)>=cfg['stores'] and cfg['minimum']<=o['price']<=cfg['maximum'] and ref-o['price']>=cfg['saving'] and o['price']<=ref*(1-cfg['discount']/100)
+   others=[x['price'] for h,x in current.items() if h!=host(o) and o['gtin'] and x['gtin']==o['gtin']];ref=statistics.median(others) if others else 0
+   target=o['target'] is not None and o['price']<=o['target']; deal=key.startswith('g:') and bool(o['gtin']) and len(others)+1>=cfg['stores'] and cfg['minimum']<=o['price']<=cfg['maximum'] and ref-o['price']>=cfg['saving'] and o['price']<=ref*(1-cfg['discount']/100)
    if not(target or deal):continue
    k=f'offer:{o["id"]}:{o["price"]}'
    with db() as c:sent=c.execute('SELECT ts FROM notification_log WHERE key=?',(k,)).fetchone()

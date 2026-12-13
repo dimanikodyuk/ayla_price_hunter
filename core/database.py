@@ -36,3 +36,6 @@ def initialize():
 
  with db() as c:
   c.executescript("CREATE TABLE IF NOT EXISTS market_hints(offer INTEGER PRIMARY KEY,reference REAL,ts INTEGER); CREATE INDEX IF NOT EXISTS perf_history_ts ON history20(ts); CREATE INDEX IF NOT EXISTS perf_offer_ts ON offers20(ts); CREATE INDEX IF NOT EXISTS perf_offer_price ON offers20(price); CREATE INDEX IF NOT EXISTS perf_queue_checked ON url_queue(checked); CREATE INDEX IF NOT EXISTS perf_observation_ts ON parser_observations(ts); CREATE INDEX IF NOT EXISTS perf_events_ts ON events(ts);")
+
+ from services import quality
+ quality.init(db)
