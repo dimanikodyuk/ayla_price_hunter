@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import requests
 from defusedxml import ElementTree as ET
 from core.database import db
-from services import sources, intelligence, quality, product_matching, historical
+from services import storage, sources, intelligence, quality, product_matching, historical
 from services import queue as smart, sales as flash, filters as pro, history, market, anomaly
 from parsers import universal
 from parsers.discovery import Fetcher
@@ -23,7 +23,7 @@ def auto_scan():
  rows=[r for r in rows if now-health.get(r['url'],(0,0))[0]>=min(21600,900*2**min(5,health.get(r['url'],(0,0))[1]))]
  rows.sort(key=lambda r:health.get(r['url'],(0,0))[0])
  with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(scan_tracked,rows[:12]))
- if historical.guardian(db)["expand"]:sources.probe(db,limit=1)
+ if not storage.pause.is_set() and not storage.job["running"] and historical.guardian(db)["expand"]:sources.probe(db,limit=1)
 def scan_tracked(r):
  with db() as c: state=c.execute("SELECT * FROM quality_state WHERE base=?",(r["url"],)).fetchone()
  _,budget,mode=quality.policy(state,quality.minimum(db))
@@ -36,7 +36,7 @@ def scan_tracked(r):
 def scan_one(r,budget=24,quarantine=False):
   f=Fetcher()
   base=r['url']; count=0; errors=0
-  if not historical.guardian(db)['write']:return
+  if storage.pause.is_set() or storage.job["running"] or not historical.guardian(db)['write']:return
   quarantine=quarantine or not historical.guardian(db)['expand']
   try:
    progress(base,'Пошук Sitemap')
@@ -52,7 +52,7 @@ def scan_one(r,budget=24,quarantine=False):
    with db() as c:
     c.execute('INSERT OR IGNORE INTO sources(name,url) VALUES(?,?)',(base,base)); sid=c.execute('SELECT id FROM sources WHERE url=?',(base,)).fetchone()[0]
    for i,page in enumerate(pages,1):
-    if not historical.guardian(db)["write"]:break
+    if storage.pause.is_set() or storage.job["running"] or not historical.guardian(db)["write"]:break
     progress(base,f'Сканування {i}/{len(pages)}; товарів {count}',page)
     started=time.monotonic()
     try:
@@ -95,8 +95,9 @@ def scan_one(r,budget=24,quarantine=False):
    smart.event(db,base,str(e))
    with db() as c:c.execute('UPDATE auto_sources SET status=? WHERE url=?',(str(e)[:200],base))
 def scan():
- if not lock.acquire(False): return
+ if storage.pause.is_set() or storage.job["running"] or not lock.acquire(False): return
  try:
+  if storage.pause.is_set() or storage.job["running"]:return
   g=historical.guardian(db)
   if g['warning'] and intelligence.settings(db)['telegram']:intelligence.send(db,'guardian-warning',f'⚠ БД: {g["size"]/1048576:.0f} МБ; розширення: {g["expand"]}')
   if not g['write']:return
@@ -129,6 +130,8 @@ def notify(msg):
   except requests.RequestException: logging.warning('Telegram notification failed')
 def worker():
  while True:
-  try: scan()
+  try:
+   if storage.config(db)["automatic"] and time.time()-storage.job["last"]>86400 and not storage.pause.is_set():storage.submit(db,lock,"queue")
+   scan()
   except Exception: logging.exception('Помилка циклу')
   time.sleep(max(60,int(os.getenv('SCAN_SECONDS','900'))))

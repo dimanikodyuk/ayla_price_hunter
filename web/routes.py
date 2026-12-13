@@ -2,7 +2,7 @@ from flask import render_template,request,abort,redirect
 import time,threading,statistics,math
 from services.performance import cached, summary
 from services.resource_monitor import snapshot
-from services import scanner, historical
+from services import scanner, historical, storage
 def register(app,db,lock,language):
  nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/queue-quality','Якість джерел'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
  def page(body,active,**kw):return render_template(body,nav=nav,active=active,**kw)
@@ -74,21 +74,21 @@ def register(app,db,lock,language):
     c.execute('INSERT OR REPLACE INTO watchlist VALUES(?,?)',(oid,target))
   return redirect('/offer/'+str(oid))
  @app.get('/resources')
- def resources_page():return page('intelligence.html','/resources',mode='resources',guardian=historical.guardian(db),r=intel.resources(db),detail=snapshot(db),timings=summary())
+ def resources_page():return page('intelligence.html','/resources',mode='resources',guardian=historical.guardian(db),r=intel.resources(db),detail=snapshot(db),timings=summary(),storage=storage.config(db),job=dict(storage.job),paused=storage.pause.is_set(),busy=lock.locked())
  @app.post('/resources/action')
  def resources_action():
-  if not lock.acquire(False):return 'Сканування триває. Повторіть пізніше.',409
-  try:
-   action=request.form.get('action')
-   if action=='backup':intel.backup(db)
-   elif action=='cleanup':intel.cleanup(db)
-   elif action=='vacuum':
-    r=intel.resources(db)
-    if r['free']<r['size']*2:return 'Недостатньо місця',409
-    intel.backup(db)
-    with db() as c:c.execute('VACUUM')
-   else:abort(400)
-  finally:lock.release()
+  action=request.form.get('action')
+  if action=='pause':storage.pause.set()
+  elif action=='resume':storage.pause.clear()
+  elif action in ('backup','cleanup','vacuum','queue'):storage.submit(db,lock,action)
+  else:abort(400)
+  return redirect('/resources')
+ @app.post('/resources/settings')
+ def storage_settings():
+  cfg={k:request.form.get(k,type=int) for k in storage.DEFAULTS if k!='automatic'}
+  if any(v is None or not 1<=v<=1000000 for v in cfg.values()) or cfg['backups']>20:abort(400)
+  cfg['automatic']=int('automatic' in request.form)
+  with db() as c:c.executemany('INSERT OR REPLACE INTO storage_config VALUES(?,?)',cfg.items())
   return redirect('/resources')
  @app.route('/notifications',methods=['GET','POST'])
  def notifications():
@@ -121,22 +121,10 @@ def register(app,db,lock,language):
   return redirect('/queue-quality')
  @app.post('/queue-quality/cleanup')
  def quality_cleanup():
-  if not lock.acquire(False):return 'Сканування активне. Спробуйте після завершення циклу.',409
-  try:
-   if request.form.get('apply')=='yes':
-    from core.database import DB
-    import sqlite3, shutil
-    if shutil.disk_usage(DB.parent).free < DB.stat().st_size*2: return 'Недостатньо місця для резервної копії',409
-    target=DB.with_name('queue-backup-'+str(time.time_ns())+'.sqlite3')
-    with db() as c:
-     dest=sqlite3.connect(target)
-     try:c.backup(dest)
-     finally:dest.close()
-    n=quality.cleanup(db,True)
-    return page('quality.html','/queue-quality',rows=[],minimum=quality.minimum(db),preview=None,message=f'Видалено {n} URL. Копія: {target.name}')
-   n=quality.cleanup(db)
-   return page('quality.html','/queue-quality',rows=[],minimum=quality.minimum(db),preview=n)
-  finally:lock.release()
+  if request.form.get('apply')=='yes':
+   storage.submit(db,lock,'queue');return redirect('/resources')
+  n=storage.preview(db)
+  return page('quality.html','/queue-quality',rows=[],minimum=quality.minimum(db),preview=n)
  @app.get("/stores")
  def stores_page():
   with db() as c: return page('empty_history.html',"/stores",registry=c.execute("SELECT * FROM source_registry ORDER BY available DESC, url").fetchall(),auto=c.execute('SELECT * FROM auto_sources').fetchall(), candidates=c.execute('SELECT c.*,t.result FROM candidates c LEFT JOIN source_trials t ON t.url=c.url ORDER BY c.found').fetchall(), sources=c.execute('SELECT * FROM sources WHERE url NOT IN (SELECT url FROM auto_sources)').fetchall())

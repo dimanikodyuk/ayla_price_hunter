@@ -39,3 +39,6 @@ def initialize():
 
  from services import quality
  quality.init(db)
+
+ from services import storage
+ storage.init(db)
