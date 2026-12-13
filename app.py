@@ -1,4 +1,4 @@
-import threading,logging
+import threading,logging,os
 from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask
@@ -18,5 +18,4 @@ def create_app():
 if __name__=='__main__':
  app=create_app()
  threading.Thread(target=scanner.worker,daemon=True).start()
- app.run(host='0.0.0.0',port=8097,debug=False)
-
+ app.run(host=os.getenv('HOST','0.0.0.0'),port=int(os.getenv('PORT','8097')),debug=False)

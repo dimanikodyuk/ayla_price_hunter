@@ -1,6 +1,7 @@
 from flask import render_template,request,abort,redirect
 import time,threading
-from services.performance import cached
+from services.performance import cached, summary
+from services.resource_monitor import snapshot
 from services import scanner
 def register(app,db,lock,language):
  nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
@@ -49,7 +50,7 @@ def register(app,db,lock,language):
     c.execute('INSERT OR REPLACE INTO watchlist VALUES(?,?)',(oid,target))
   return redirect('/offer/'+str(oid))
  @app.get('/resources')
- def resources_page():return page('intelligence.html','/resources',mode='resources',r=cached("resources",lambda:intel.resources(db),60))
+ def resources_page():return page('intelligence.html','/resources',mode='resources',r=intel.resources(db),detail=snapshot(db),timings=summary())
  @app.post('/resources/action')
  def resources_action():
   if not lock.acquire(False):return 'Сканування триває. Повторіть пізніше.',409

@@ -1,4 +1,4 @@
-import time, re, logging
+import time, re, logging, os
 from services import market, sources
 from services.localization import lang_rank
 from urllib.parse import urlsplit, urljoin
@@ -11,11 +11,18 @@ def init(db):
 def event(db,base,msg):
  with db() as c:
   c.execute('INSERT INTO events VALUES(?,?,?)',(int(time.time()),base,str(msg)[:1000])); c.execute('DELETE FROM events WHERE rowid NOT IN (SELECT rowid FROM events ORDER BY rowid DESC LIMIT 2000)')
+def admissible(url):
+ p=urlsplit(url)
+ return p.scheme=='https' and not p.query and not p.fragment and not re.search(r'/(?:filter|filters|blog|news|help|faq|login|cart|search)(?:/|$)',p.path,re.I)
 def queue_pages(db,f,base):
  now=int(time.time())
  with db() as c: state=c.execute('SELECT refreshed FROM discovery_state WHERE base=?',(base,)).fetchone()
  if not state or now-state[0]>86400:
   pages,total=discover(f,base,all_pages=True)
+  pages=[u for u in pages if admissible(u)]
+  cap=max(1000,int(os.getenv("QUEUE_MAX_PER_STORE","30000")))
+  with db() as c: existing=c.execute("SELECT count(*) FROM url_queue WHERE base=?",(base,)).fetchone()[0]
+  pages=pages[:max(0,cap-existing)]
   from itertools import islice
   entries=iter((base,u,10*bool(PRIORITY.search(u))+2-rank_url(u)+3*(lang_rank(u)==0)) for u in pages)
   while batch:=list(islice(entries,500)):

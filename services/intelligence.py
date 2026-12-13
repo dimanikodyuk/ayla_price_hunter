@@ -39,11 +39,12 @@ def series(db,oid,days):
   if day in out:lo=min(lo,out[day]['low']);hi=max(hi,out[day]['high']);n+=out[day]['n']
   out[day]={'day':day,'date':datetime.fromtimestamp(day*DAY,timezone.utc).strftime('%d.%m.%Y'),'low':lo,'high':hi,'price':last,'n':n}
  return list(out.values())
-def resources(db):
+def resources(db, detailed=False):
  with db() as c:
   path=Path(c.execute('PRAGMA database_list').fetchone()[2]); size=sum(p.stat().st_size for p in [path,Path(str(path)+'-wal'),Path(str(path)+'-shm')] if p.exists()); disk=shutil.disk_usage(path.parent)
-  try:tables=[dict(r) for r in c.execute('SELECT name,sum(pgsize) bytes FROM dbstat GROUP BY name ORDER BY bytes DESC')]
-  except sqlite3.Error:tables=[]
+  tables=[]
+  if detailed:
+   tables=[dict(r) for r in c.execute('SELECT name,sum(pgsize) bytes FROM dbstat GROUP BY name ORDER BY bytes DESC')]
   freepages=c.execute('PRAGMA freelist_count').fetchone()[0]*c.execute('PRAGMA page_size').fetchone()[0]
   counts={t:c.execute('SELECT count(*) FROM '+t+' WHERE '+where,(int(time.time())-age*DAY,)).fetchone()[0] for t,where,age in [('events','ts<?',14),('history20','ts<?',30)]}
   samples=[dict(r) for r in c.execute('SELECT * FROM resource_samples ORDER BY ts DESC LIMIT 30')][::-1]

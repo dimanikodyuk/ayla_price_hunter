@@ -44,3 +44,10 @@ def install(app,db):
   response=jsonify(journal=mode,routes={k:dict(count=len(v),avg_ms=round(sum(v)/len(v),1),max_ms=max(v)) for k,v in data.items()},recent=rows)
   response.headers['Content-Disposition']='attachment; filename=ayla-performance.json'
   return response
+
+def summary():
+ with lock:rows=list(metrics)
+ data={}
+ for path,ms,status in rows:
+  if not path.startswith('/static'):data.setdefault(path,[]).append(ms)
+ return {k:dict(count=len(v),avg_ms=round(sum(v)/len(v),1),max_ms=max(v)) for k,v in data.items()}
