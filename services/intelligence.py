@@ -92,6 +92,10 @@ def tick(db):
   for o in current.values():
    others=[x['price'] for h,x in current.items() if h!=host(o) and o['gtin'] and x['gtin']==o['gtin']];ref=statistics.median(others) if others else 0
    target=o['target'] is not None and o['price']<=o['target']; deal=key.startswith('g:') and bool(o['gtin']) and len(others)+1>=cfg['stores'] and cfg['minimum']<=o['price']<=cfg['maximum'] and ref-o['price']>=cfg['saving'] and o['price']<=ref*(1-cfg['discount']/100)
+   if deal:
+    from services.historical import stats,assess
+    h=assess(o["price"],stats(db,[o["id"]])[o["id"]])
+    deal=h["discount"] is not None and h["discount"]>=20
    if not(target or deal):continue
    k=f'offer:{o["id"]}:{o["price"]}'
    with db() as c:sent=c.execute('SELECT ts FROM notification_log WHERE key=?',(k,)).fetchone()

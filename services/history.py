@@ -9,15 +9,19 @@ def init(db):
 def record(db,source,sku,name,url,price):
  url=identity(url); now=int(time.time())
  with db() as c:
+  previous=c.execute('SELECT price FROM offers20 WHERE source=? AND sku=? AND url=?',(source,sku,url)).fetchone()
   c.execute('INSERT INTO offers20(source,sku,url,name,price,ts) VALUES(?,?,?,?,?,?) ON CONFLICT(source,sku,url) DO UPDATE SET name=excluded.name,price=excluded.price,ts=excluded.ts',(source,sku,url,name,price,now))
   oid=c.execute('SELECT id FROM offers20 WHERE source=? AND sku=? AND url=?',(source,sku,url)).fetchone()[0]
-  c.execute('INSERT OR IGNORE INTO history20 VALUES(?,?,?)',(oid,now,price))
+  from services.historical import daily
+  daily(c,oid,now,price)
+  if previous is None or previous[0]!=price:c.execute('INSERT OR REPLACE INTO history20 VALUES(?,?,?)',(oid,now,price))
   return oid
 
 def reference(db,oid,now=None):
  now=now or int(time.time())
- with db() as c: rows=c.execute('SELECT price FROM history20 WHERE offer=? AND ts BETWEEN ? AND ? ORDER BY ts DESC LIMIT 100',(oid,now-30*86400,now-3600)).fetchall()
- return statistics.median([r[0] for r in rows]) if len(rows)>=3 else None
+ from services.historical import stats
+ p=stats(db,[oid],now)[oid][30]
+ return p['median'] if p['days']>=7 else None
 
 def assess(db,oid,price,threshold):
  ref=reference(db,oid)

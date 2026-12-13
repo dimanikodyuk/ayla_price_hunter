@@ -26,11 +26,16 @@ def queue_pages(db,f,base,budget=24,quarantine=False):
   from itertools import islice
   entries=iter((base,u,10*bool(PRIORITY.search(u))+2-rank_url(u)+3*(lang_rank(u)==0)) for u in pages)
   while batch:=list(islice(entries,500)):
+   from services.historical import guardian
+   if not guardian(db)["expand"]:break
    with db() as c:c.executemany('INSERT OR IGNORE INTO url_queue(base,url,priority) VALUES(?,?,?)',batch)
   with db() as c:c.execute('INSERT OR REPLACE INTO discovery_state VALUES(?,?)',(base,now))
  with db() as c:
   rows=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority>=100 ORDER BY checked LIMIT 8',(base,now-900)).fetchall(); rows+=c.execute('SELECT url FROM url_queue WHERE base=? AND checked<? AND priority<100 ORDER BY (checked=0) DESC, priority DESC, checked LIMIT ?',(base,now-3600,240)).fetchall(); total=c.execute('SELECT count(*) FROM url_queue WHERE base=?',(base,)).fetchone()[0]
  with db() as c: known=[r[0] for r in c.execute("SELECT url FROM url_queue WHERE base=? AND priority>=100 AND checked<? ORDER BY checked LIMIT ?",(base,now-900,max(1,budget//2)))]
+ from services.historical import guardian
+ if not guardian(db)["expand"]:
+  with db() as c:return [r[0] for r in c.execute("SELECT url FROM url_queue WHERE base=? AND priority>=100 AND checked<? ORDER BY checked LIMIT ?",(base,now-3600,budget))],total
  return (known+market.diversify([r[0] for r in rows if r[0] not in known],budget-len(known)))[:budget],total
 
 def promote(db,base,url):

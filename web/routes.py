@@ -2,7 +2,7 @@ from flask import render_template,request,abort,redirect
 import time,threading,statistics,math
 from services.performance import cached, summary
 from services.resource_monitor import snapshot
-from services import scanner
+from services import scanner, historical
 def register(app,db,lock,language):
  nav=[('/','Огляд'),('/catalog','Каталог'),('/compare','Порівняння'),('/monitor','Моніторинг товарів'),('/resources','Ресурси'),('/notifications','Сповіщення'),('/findings','Знахідки'),('/stores','Магазини'),('/queue-quality','Якість джерел'),('/sales','Акції'),('/market','Ринкові орієнтири'),('/parser','Діагностика'),('/events','Журнал'),('/settings','Налаштування')]
  def page(body,active,**kw):return render_template(body,nav=nav,active=active,**kw)
@@ -53,7 +53,15 @@ def register(app,db,lock,language):
   order=request.args.get('sort','discount' if compare else 'low'); fields={'discount':'discount','spread':'spread','pct':'pct','stores':'n','low':'price'}
   if order not in fields:order='discount' if compare else 'low'
   field=fields[order];result.sort(key=lambda x:(x[field] is None, (x[field] or 0)*(1 if order=='low' else -1),x['key']))
-  pn=max(1,request.args.get('page',1,type=int));return page('intelligence.html',request.path,mode='list',groups=result[(pn-1)*50:pn*50],total=len(result),coverage=sorted(coverage.items()),offer_count=sum(len(v) for v in all_groups.values()),q=q,pn=pn,more=len(result)>pn*50,order=order)
+  pn=max(1,request.args.get('page',1,type=int)); visible=result[(pn-1)*50:pn*50]
+  selected=[]
+  for g in visible:
+   live=[x for x in g['rows'] if intel.fresh(x)]
+   if live:
+    o=min(live,key=lambda x:x['price']);selected.append((g,o))
+  stats=historical.stats(db,[o['id'] for g,o in selected])
+  for g,o in selected:g['historical']=historical.assess(o['price'],stats[o['id']])
+  return page('intelligence.html',request.path,mode='list',groups=visible,total=len(result),coverage=sorted(coverage.items()),offer_count=sum(len(v) for v in all_groups.values()),q=q,pn=pn,more=len(result)>pn*50,order=order)
 
  @app.post('/watch/<int:oid>')
  def watch(oid):
@@ -66,7 +74,7 @@ def register(app,db,lock,language):
     c.execute('INSERT OR REPLACE INTO watchlist VALUES(?,?)',(oid,target))
   return redirect('/offer/'+str(oid))
  @app.get('/resources')
- def resources_page():return page('intelligence.html','/resources',mode='resources',r=intel.resources(db),detail=snapshot(db),timings=summary())
+ def resources_page():return page('intelligence.html','/resources',mode='resources',guardian=historical.guardian(db),r=intel.resources(db),detail=snapshot(db),timings=summary())
  @app.post('/resources/action')
  def resources_action():
   if not lock.acquire(False):return 'Сканування триває. Повторіть пізніше.',409

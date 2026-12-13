@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import requests
 from defusedxml import ElementTree as ET
 from core.database import db
-from services import sources, intelligence, quality, product_matching
+from services import sources, intelligence, quality, product_matching, historical
 from services import queue as smart, sales as flash, filters as pro, history, market, anomaly
 from parsers import universal
 from parsers.discovery import Fetcher
@@ -23,7 +23,7 @@ def auto_scan():
  rows=[r for r in rows if now-health.get(r['url'],(0,0))[0]>=min(21600,900*2**min(5,health.get(r['url'],(0,0))[1]))]
  rows.sort(key=lambda r:health.get(r['url'],(0,0))[0])
  with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(scan_tracked,rows[:12]))
- sources.probe(db,limit=1)
+ if historical.guardian(db)["expand"]:sources.probe(db,limit=1)
 def scan_tracked(r):
  with db() as c: state=c.execute("SELECT * FROM quality_state WHERE base=?",(r["url"],)).fetchone()
  _,budget,mode=quality.policy(state,quality.minimum(db))
@@ -36,6 +36,8 @@ def scan_tracked(r):
 def scan_one(r,budget=24,quarantine=False):
   f=Fetcher()
   base=r['url']; count=0; errors=0
+  if not historical.guardian(db)['write']:return
+  quarantine=quarantine or not historical.guardian(db)['expand']
   try:
    progress(base,'Пошук Sitemap')
    try:
@@ -50,6 +52,7 @@ def scan_one(r,budget=24,quarantine=False):
    with db() as c:
     c.execute('INSERT OR IGNORE INTO sources(name,url) VALUES(?,?)',(base,base)); sid=c.execute('SELECT id FROM sources WHERE url=?',(base,)).fetchone()[0]
    for i,page in enumerate(pages,1):
+    if not historical.guardian(db)["write"]:break
     progress(base,f'Сканування {i}/{len(pages)}; товарів {count}',page)
     started=time.monotonic()
     try:
@@ -85,8 +88,7 @@ def scan_one(r,budget=24,quarantine=False):
      oid=history.record(db,sid,sku,name,url,p)
      intelligence.observe(db,sid,sku,url,gtin,availability,brand,mpn)
      anomaly.assess(db,oid,p,name,gtin,float(os.getenv('MIN_DISCOUNT','50')))
-     with db() as c:
-      c.execute('INSERT INTO prices VALUES(?,?,?,?,?,?)',(sid,sku,name,url,p,now))
+ 
    status=f'{count} товарів; {errors} помилок; {total} URL'; progress(base,status, 'Остання сторінка: '+(pages[-1] if pages else 'немає'))
    with db() as c:c.execute('UPDATE auto_sources SET status=?,cursor=?,total=? WHERE url=?',(status,r['cursor']+len(pages),total,base))
   except Exception as e:
@@ -95,8 +97,12 @@ def scan_one(r,budget=24,quarantine=False):
 def scan():
  if not lock.acquire(False): return
  try:
+  g=historical.guardian(db)
+  if g['warning'] and intelligence.settings(db)['telegram']:intelligence.send(db,'guardian-warning',f'⚠ БД: {g["size"]/1048576:.0f} МБ; розширення: {g["expand"]}')
+  if not g['write']:return
+  historical.maintain(db)
   with db() as c: sources=c.execute('SELECT * FROM sources WHERE url NOT IN (SELECT url FROM auto_sources) AND status != \'Вимкнено\'').fetchall()
-  for s in sources:
+  for s in sources if g["expand"] else []:
    try:
     root=ET.fromstring(Fetcher().get(s['url'])); count=0
     with db() as c:
